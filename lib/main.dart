@@ -12,6 +12,7 @@ void main() => runApp(const HotelApp());
 
 const navy = Color(0xFF1B2A49);
 const gold = Color(0xFFC9A227);
+const unsplash = 'https://images.unsplash.com';
 
 class HotelApp extends StatelessWidget {
   const HotelApp({super.key});

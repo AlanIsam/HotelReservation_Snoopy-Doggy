@@ -140,11 +140,13 @@ void main() {
 
   testWidgets('date picker fills check-in and check-out', (tester) async {
     await pumpForm(tester);
+    await tester.ensureVisible(find.byKey(const Key('checkIn')));
     await tester.tap(find.byKey(const Key('checkIn')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.byKey(const Key('checkOut')));
     await tester.tap(find.byKey(const Key('checkOut')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('OK'));
@@ -157,6 +159,7 @@ void main() {
   testWidgets('time picker sets arrival time', (tester) async {
     await pumpForm(tester);
     expect(find.text('Not set'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('arrivalTime')));
     await tester.tap(find.byKey(const Key('arrivalTime')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('OK'));
