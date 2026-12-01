@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'dashboard_page.dart';
 import 'login_page.dart';
+import 'room_list_page.dart';
 import 'signup_page.dart';
 
 void main() => runApp(const HotelApp());
@@ -57,6 +58,7 @@ class HotelApp extends StatelessWidget {
         '/': (_) => const SignupPage(),
         '/login': (_) => const LoginPage(),
         '/dashboard': (_) => const DashboardPage(),
+        '/rooms': (_) => const RoomListPage(),
       },
     );
   }
