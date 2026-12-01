@@ -3,6 +3,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import 'dashboard_page.dart';
 import 'login_page.dart';
 import 'signup_page.dart';
 
@@ -55,6 +56,7 @@ class HotelApp extends StatelessWidget {
       routes: {
         '/': (_) => const SignupPage(),
         '/login': (_) => const LoginPage(),
+        '/dashboard': (_) => const DashboardPage(),
       },
     );
   }
