@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'main.dart';
+import 'room_list_page.dart';
 import 'validators.dart';
 
 enum RoomType { single, double, suite }
@@ -165,6 +166,76 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
+  Widget _welcomeBanner() {
+    const light = TextStyle(color: Colors.white70);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      margin: const EdgeInsets.only(bottom: 16),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: roomImage(
+              '$unsplash/photo-1566073771259-6a8506099945',
+              height: 220,
+            ),
+          ),
+          Container(
+            height: 220,
+            width: double.infinity,
+            padding: const EdgeInsets.all(18),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0x33000000), Color(0xDD1B2A49)],
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                const Text('Welcome back, Guest!', style: light),
+                const Text(
+                  'Serene Stay Resort & Spa',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                const Row(
+                  children: [
+                    Icon(Icons.location_on, color: gold, size: 16),
+                    Text(' Kuching, Sarawak   ', style: light),
+                    Icon(Icons.star, color: gold, size: 16),
+                    Text(' 4.8 (1,240 reviews)', style: light),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: gold,
+                        foregroundColor: navy,
+                        minimumSize: const Size(0, 40),
+                      ),
+                      onPressed: () => Navigator.pushNamed(context, '/rooms'),
+                      icon: const Icon(Icons.meeting_room_outlined),
+                      label: const Text('View rooms'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -190,6 +261,7 @@ class _DashboardPageState extends State<DashboardPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              _welcomeBanner(),
               _section('Guest details', Icons.person_outline, [
                 TextFormField(
                   key: const Key('guestName'),
