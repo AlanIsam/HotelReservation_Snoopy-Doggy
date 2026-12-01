@@ -1,8 +1,8 @@
 ![Flutter CI](https://github.com/AlanIsam/HotelReservation_Snoopy-Doggy/actions/workflows/ci.yml/badge.svg)
 
-# Serene Stay â€“ Hotel Reservation App (Lab 6)
+# Serene Stay – Hotel Reservation App (Lab 6)
 
-TMA3084 Software Engineering Lab â€“ Lesson 08, Lab Exercise 6.1 and Vibe Coding Task 6.
+TMA3084 Software Engineering Lab – Lesson 08, Lab Exercise 6.1 and Vibe Coding Task 6.
 Team: Snoopy-Doggy.
 
 ## Screens
@@ -28,5 +28,10 @@ flutter test --coverage
 
 `.github/workflows/ci.yml` checks formatting, runs `flutter analyze`, runs `flutter test --coverage`,
 fails the build below **60 %** line coverage, and uploads the HTML report as the `coverage-report`
-artifact (Actions â†’ run â†’ Artifacts).
+artifact (Actions → run → Artifacts).
 
+## Release
+
+`v0.2.0-prototype` – see the GitHub Releases page.
+
+AI usage and test evidence: [`docs/LOGAI.md`](docs/LOGAI.md), [`docs/LOGTEST.md`](docs/LOGTEST.md).
